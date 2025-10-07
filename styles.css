@@ -1,0 +1,79 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    overflow: hidden;
+    background: transparent;
+    -webkit-app-region: no-drag;
+}
+
+.notch-container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.notch {
+    width: 220px;
+    height: 32px;
+    background: linear-gradient(180deg, #000000 0%, #0a0a0a 50%, #000000 100%);
+    border-radius: 0 0 20px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 
+        0 6px 12px rgba(0, 0, 0, 0.9),
+        0 2px 4px rgba(0, 0, 0, 0.8),
+        inset 0 1px 1px rgba(255, 255, 255, 0.02);
+    position: relative;
+    -webkit-app-region: drag;
+    border: 1px solid rgba(0, 0, 0, 0.95);
+    border-top: none;
+}
+
+.notch::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, 
+        transparent 0%, 
+        rgba(255, 255, 255, 0.03) 20%, 
+        rgba(255, 255, 255, 0.03) 80%, 
+        transparent 100%);
+}
+
+.camera-cutout {
+    width: 6px;
+    height: 6px;
+    background: radial-gradient(circle, #0a0a0f 0%, #000000 100%);
+    border-radius: 50%;
+    box-shadow: 
+        0 0 4px rgba(0, 0, 0, 0.95),
+        inset 0 1px 1px rgba(80, 80, 120, 0.08);
+}
+
+/* Subtle pulsing effect for the camera */
+@keyframes pulse {
+    0%, 100% {
+        box-shadow: 
+            0 0 4px rgba(0, 0, 0, 0.95),
+            inset 0 1px 1px rgba(80, 80, 120, 0.08);
+    }
+    50% {
+        box-shadow: 
+            0 0 4px rgba(0, 0, 0, 0.95),
+            inset 0 1px 1px rgba(80, 80, 120, 0.12);
+    }
+}
+
+.camera-cutout {
+    animation: pulse 4s ease-in-out infinite;
+}

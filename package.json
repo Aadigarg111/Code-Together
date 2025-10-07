@@ -1,0 +1,34 @@
+{
+  "name": "windows-notch-overlay",
+  "version": "1.0.0",
+  "description": "MacBook-style notch overlay for Windows",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --enable-logging",
+    "build": "electron-builder"
+  },
+  "keywords": [
+    "notch",
+    "overlay",
+    "electron",
+    "windows",
+    "macos-style"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^27.0.0",
+    "electron-builder": "^24.6.4"
+  },
+  "build": {
+    "appId": "com.notch.overlay",
+    "productName": "Notch Overlay",
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "icon.ico"
+    }
+  }
+}
