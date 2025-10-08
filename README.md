@@ -1,138 +1,359 @@
-# MacBook Notch Overlay for Windows
+# 🚀 Real-Time Collaborative IDE
 
-A sleek, always-on-display notch overlay for Windows that mimics the MacBook's iconic notch design.
+<div align="center">
 
-## Features
+![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)
+![License](https://img.shields.io/badge/license-MIT-green.svg)
+![Node](https://img.shields.io/badge/node-%3E%3D18.0.0-brightgreen.svg)
+![React](https://img.shields.io/badge/react-18.2.0-blue.svg)
 
-- 🖥️ **Always On Top**: Stays visible across all applications and full-screen apps
-- 🎨 **MacBook-Style Design**: Authentic gradient and rounded corners matching the MacBook aesthetic
-- 🪶 **Lightweight**: Minimal resource usage with Electron
-- 🔒 **Non-Intrusive**: Click-through support and small footprint
-- ✨ **Subtle Camera Effect**: Gentle pulsing animation on the camera indicator
+**The most advanced real-time collaborative IDE with AI assistance, code execution, and video conferencing**
 
-## Screenshots
+[Features](#-features) • [Demo](#-demo) • [Installation](#-installation) • [Architecture](#-architecture) • [API](#-api-documentation)
 
-The overlay creates a realistic notch at the top-center of your screen, just like a MacBook Pro.
+</div>
 
-## Installation
+---
 
-### Prerequisites
+## ✨ Features
 
-- Node.js (v16 or higher)
-- npm or yarn
+### 🎯 Core Features
+- **Real-Time Collaboration**: Work together with multiple developers simultaneously using operational transformation
+- **Monaco Editor Integration**: Full-featured VS Code editor with IntelliSense, autocomplete, and syntax highlighting
+- **Multi-Language Support**: Execute code in JavaScript, Python, Java, C++, Go, Rust, and TypeScript
+- **AI Code Assistant**: Powered by OpenAI GPT-4 for code completion, explanation, debugging, and optimization
+- **Video/Audio Chat**: Peer-to-peer WebRTC communication with screen sharing
+- **Terminal Emulator**: Integrated terminal with command execution
+- **File Management**: Complete file system with upload, download, and organization
 
-### Setup
+### 🔥 Advanced Features
+- **Operational Transformation**: Conflict-free collaborative editing
+- **Live Cursors & Selections**: See where teammates are working in real-time
+- **Code Execution Sandboxing**: Secure Docker-based code execution
+- **Session Persistence**: MongoDB-backed session storage
+- **JWT Authentication**: Secure token-based auth with refresh tokens
+- **OAuth Integration**: Login with Google and GitHub
+- **Project Forking**: Clone and customize public projects
+- **Chat System**: Real-time messaging within projects
+- **Execution History**: Track all code runs and outputs
 
-1. **Install Dependencies**
+## 🎬 Demo
 
-```powershell
+```bash
+# Clone the repository
+git clone https://github.com/Aadigarg111/notch-like-mac.git
+cd notch-like-mac
+
+# Install dependencies
 npm install
-```
+cd client && npm install && cd ..
 
-2. **Run the Application**
+# Setup environment
+cp .env.example .env
+# Edit .env with your credentials
 
-```powershell
-npm start
-```
-
-The notch overlay will appear at the top-center of your primary display.
-
-## Usage
-
-### Running in Development Mode
-
-```powershell
+# Start development servers
 npm run dev
 ```
 
-This enables logging for debugging purposes.
+Visit `http://localhost:3000` to see the IDE in action!
 
-### Building for Distribution
+## 📦 Installation
 
-```powershell
-npm run build
+### Prerequisites
+- Node.js >= 18.0.0
+- MongoDB Atlas account (free with GitHub Student Pack)
+- Docker (for code execution)
+- OpenAI API key (optional, for AI features)
+
+### Quick Start
+
+1. **Clone and Install**
+   ```bash
+   git clone https://github.com/Aadigarg111/notch-like-mac.git
+   cd notch-like-mac
+   npm install
+   cd client && npm install
+   ```
+
+2. **Environment Setup**
+   ```bash
+   cp .env.example .env
+   ```
+
+   Edit `.env` with your credentials:
+   ```env
+   # Database
+   MONGODB_URI=your_mongodb_atlas_connection_string
+
+   # JWT Secrets
+   JWT_SECRET=your_super_secret_key
+   JWT_REFRESH_SECRET=your_refresh_secret
+
+   # OpenAI (Optional)
+   OPENAI_API_KEY=your_openai_api_key
+
+   # OAuth (Optional)
+   GOOGLE_CLIENT_ID=your_google_client_id
+   GOOGLE_CLIENT_SECRET=your_google_client_secret
+   GITHUB_CLIENT_ID=your_github_client_id
+   GITHUB_CLIENT_SECRET=your_github_client_secret
+   ```
+
+3. **Start Development**
+   ```bash
+   # Terminal 1: Start backend
+   npm run server
+
+   # Terminal 2: Start frontend
+   npm run client
+
+   # Or both at once
+   npm run dev
+   ```
+
+4. **Access the Application**
+   - Frontend: `http://localhost:3000`
+   - Backend: `http://localhost:5000`
+   - API Docs: `http://localhost:5000/health`
+
+## 🏗️ Architecture
+
+### Technology Stack
+
+#### Frontend
+- **React 18** - UI framework
+- **Vite** - Build tool & dev server
+- **Monaco Editor** - Code editor component
+- **Socket.io Client** - Real-time communication
+- **Zustand** - State management
+- **TailwindCSS** - Styling
+- **React Query** - Data fetching & caching
+- **Simple Peer** - WebRTC connections
+
+#### Backend
+- **Node.js** - Runtime environment
+- **Express** - Web framework
+- **Socket.io** - WebSocket server
+- **MongoDB** - Database (MongoDB Atlas)
+- **Mongoose** - ODM
+- **Docker** - Code execution sandboxing
+- **JWT** - Authentication
+- **OpenAI API** - AI assistance
+
+### System Architecture
+
+```
+┌─────────────────────────────────────────────────────────┐
+│                     Client (React)                       │
+│  ┌──────────┐  ┌───────────┐  ┌──────────┐             │
+│  │  Monaco  │  │  WebRTC   │  │ Terminal │             │
+│  │  Editor  │  │   Peer    │  │ Emulator │             │
+│  └──────────┘  └───────────┘  └──────────┘             │
+│         │              │              │                  │
+│         └──────────────┴──────────────┘                 │
+│                       │                                  │
+│                 Socket.io Client                         │
+└───────────────────────┬─────────────────────────────────┘
+                        │
+                        ▼
+┌─────────────────────────────────────────────────────────┐
+│              Server (Node.js + Express)                  │
+│  ┌──────────────┐  ┌─────────────┐  ┌────────────┐     │
+│  │   Socket.io  │  │   REST API  │  │    Auth    │     │
+│  │    Server    │  │   Routes    │  │  (JWT)     │     │
+│  └──────────────┘  └─────────────┘  └────────────┘     │
+│         │                 │                 │            │
+│  ┌──────▼─────────────────▼─────────────────▼──────┐   │
+│  │         Operational Transformation Engine        │   │
+│  └──────────────────────────────────────────────────┘   │
+└───────────┬──────────────────┬──────────────┬───────────┘
+            │                  │              │
+     ┌──────▼──────┐    ┌─────▼─────┐  ┌────▼─────┐
+     │   MongoDB   │    │  Docker   │  │  OpenAI  │
+     │    Atlas    │    │ Container │  │   API    │
+     └─────────────┘    └───────────┘  └──────────┘
 ```
 
-This creates a standalone executable in the `dist` folder.
+### Key Components
 
-## Customization
+#### 1. Operational Transformation (OT)
+Handles concurrent editing conflicts:
+```javascript
+// Transforms client operations against server operations
+transformOperation(clientOp, serverOp) → transformedOp
+applyOperation(document, operation) → newDocument
+```
 
-### Adjust Notch Size
+#### 2. Code Execution Engine
+Secure sandboxed execution:
+```javascript
+// Supports: JS, Python, Java, C++, Go, Rust, TypeScript
+executor.execute(code, language, input) → { output, error, executionTime }
+```
 
-Edit `main.js` to change the window dimensions:
+#### 3. AI Assistant
+Multiple AI-powered features:
+```javascript
+- getCodeCompletion(code, context)
+- explainCode(code, language)
+- fixCode(code, error, language)
+- generateCode(description, language)
+- reviewCode(code, language)
+- optimizeCode(code, language)
+- generateTests(code, language)
+```
+
+#### 4. WebRTC Signaling
+Peer-to-peer connections:
+```javascript
+- Offer/Answer exchange
+- ICE candidate handling
+- Screen sharing support
+- Audio/Video streaming
+```
+
+## 📡 API Documentation
+
+### Authentication Endpoints
+
+```http
+POST /api/auth/register
+POST /api/auth/login
+POST /api/auth/refresh
+POST /api/auth/logout
+GET  /api/auth/me
+PUT  /api/auth/preferences
+```
+
+### Project Endpoints
+
+```http
+GET    /api/projects
+POST   /api/projects
+GET    /api/projects/:id
+PUT    /api/projects/:id
+DELETE /api/projects/:id
+POST   /api/projects/:id/collaborators
+POST   /api/projects/:id/fork
+POST   /api/projects/:id/star
+```
+
+### Code Execution
+
+```http
+POST /api/execute
+GET  /api/execute/languages
+```
+
+### AI Collaboration
+
+```http
+POST /api/collaboration/ai/complete
+POST /api/collaboration/ai/explain
+POST /api/collaboration/ai/fix
+POST /api/collaboration/ai/generate
+POST /api/collaboration/ai/review
+POST /api/collaboration/ai/optimize
+POST /api/collaboration/ai/tests
+POST /api/collaboration/ai/convert
+```
+
+### WebSocket Events
 
 ```javascript
-mainWindow = new BrowserWindow({
-    width: 250,  // Change width
-    height: 40,  // Change height
-    // ...
-});
+// Client → Server
+'join-room'           - Join collaboration session
+'leave-room'          - Leave session
+'code-change'         - Send code changes
+'cursor-move'         - Update cursor position
+'selection-change'    - Update selection
+'execute-code'        - Run code
+'chat-message'        - Send message
+
+// Server → Client
+'user-joined'         - User joined notification
+'user-left'           - User left notification
+'code-update'         - Receive code changes
+'cursor-update'       - Remote cursor update
+'selection-update'    - Remote selection update
+'execution-result'    - Code execution result
+'chat-message'        - Receive message
 ```
 
-### Modify Appearance
+## 🔐 Security Features
 
-Edit `styles.css` to customize:
-- **Notch width**: `.notch { width: 220px; }`
-- **Notch height**: `.notch { height: 32px; }`
-- **Colors**: Modify the `background` gradient values
-- **Camera size**: `.camera-cutout { width: 6px; height: 6px; }`
+- **JWT Authentication**: Secure token-based authentication
+- **Refresh Tokens**: Long-lived sessions with rotation
+- **Docker Sandboxing**: Isolated code execution environment
+- **Rate Limiting**: Protection against abuse
+- **CORS**: Configured cross-origin policies
+- **Helmet**: Security headers
+- **Input Validation**: Joi schema validation
+- **Password Hashing**: bcrypt with salt rounds
 
-### Disable Camera Pulse Animation
+## 🎨 GitHub Student Pack Benefits Used
 
-Remove or comment out the animation in `styles.css`:
+This project leverages free resources from GitHub Student Pack:
 
-```css
-.camera-cutout {
-    /* animation: pulse 4s ease-in-out infinite; */
-}
+- ✅ **MongoDB Atlas** - $200 credit for database
+- ✅ **Vercel** - Free hosting and KV storage
+- ✅ **GitHub Codespaces** - Cloud development
+- ✅ **GitHub Actions** - CI/CD pipelines
+- ✅ **Name.com** - Free domain (.me)
+
+## 🚀 Deployment
+
+### Vercel (Frontend)
+```bash
+cd client
+vercel
 ```
 
-## Closing the Application
-
-By default, the window is protected from accidental closure. To quit:
-
-1. **Using Task Manager**: End the "Notch Overlay" process
-2. **Modify `main.js`**: Uncomment the line in the close event handler:
-
-```javascript
-mainWindow.on('close', (event) => {
-    // event.preventDefault();
-    mainWindow.destroy();  // Uncomment this line
-});
+### Railway/Render (Backend)
+```bash
+# Push to GitHub and connect to Railway
+railway up
 ```
 
-## Auto-Start on Windows Boot (Optional)
+### Environment Variables
+Set these in your deployment platform:
+- `MONGODB_URI`
+- `JWT_SECRET`
+- `JWT_REFRESH_SECRET`
+- `OPENAI_API_KEY`
+- `CLIENT_URL`
 
-1. Build the application: `npm run build`
-2. Find the executable in `dist/win-unpacked/`
-3. Press `Win + R`, type `shell:startup`, press Enter
-4. Create a shortcut to the executable in the Startup folder
+## 🧪 Testing
 
-## Troubleshooting
+```bash
+# Run tests
+npm test
 
-### Notch doesn't appear
-- Ensure Node.js and Electron are installed correctly
-- Check the console for errors: `npm run dev`
+# Run with coverage
+npm run test:coverage
+```
 
-### Notch appears but is not transparent
-- Update your graphics drivers
-- Ensure Windows transparency effects are enabled
+## 📝 License
 
-### Notch position is off-center
-- The app uses screen bounds to center itself automatically
-- For multi-monitor setups, it appears on the primary display
+MIT © Aadi Garg
 
-## Technical Details
+## 🤝 Contributing
 
-- **Framework**: Electron
-- **Transparency**: Native frameless window with transparent background
-- **Always-On-Top**: Uses Electron's `screen-saver` level priority
-- **Click Behavior**: Currently allows interaction; can be made click-through
+Contributions welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) first.
 
-## License
+## 💬 Support
 
-MIT License - Feel free to modify and distribute!
+- 📧 Email: support@collaborativeide.com
+- 💬 Discord: [Join Server](https://discord.gg/collaborativeide)
+- 🐛 Issues: [GitHub Issues](https://github.com/Aadigarg111/notch-like-mac/issues)
 
-## Credits
+---
 
-Inspired by the MacBook Pro notch design.
+<div align="center">
+
+**[⬆ back to top](#-real-time-collaborative-ide)**
+
+Made with ❤️ by [Aadi Garg](https://github.com/Aadigarg111)
+
+</div>

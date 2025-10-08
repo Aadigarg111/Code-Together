@@ -1,34 +1,61 @@
 {
-  "name": "windows-notch-overlay",
+  "name": "realtime-collaborative-ide",
   "version": "1.0.0",
-  "description": "MacBook-style notch overlay for Windows",
-  "main": "main.js",
+  "description": "Full-stack real-time collaborative IDE with code execution, video chat, and AI assistance",
+  "main": "server/index.js",
   "scripts": {
-    "start": "electron .",
-    "dev": "electron . --enable-logging",
-    "build": "electron-builder"
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "server": "nodemon server/index.js",
+    "client": "cd client && npm run dev",
+    "build": "cd client && npm run build",
+    "start": "node server/index.js",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev"
   },
-  "keywords": [
-    "notch",
-    "overlay",
-    "electron",
-    "windows",
-    "macos-style"
-  ],
-  "author": "",
+  "keywords": ["collaborative", "ide", "real-time", "code-execution", "webrtc"],
+  "author": "Aadi Garg",
   "license": "MIT",
-  "devDependencies": {
-    "electron": "^27.0.0",
-    "electron-builder": "^24.6.4"
+  "dependencies": {
+    "express": "^4.18.2",
+    "socket.io": "^4.6.1",
+    "socket.io-client": "^4.6.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.0.3",
+    "jsonwebtoken": "^9.0.2",
+    "bcryptjs": "^2.4.3",
+    "mongoose": "^8.0.3",
+    "mongodb": "^6.3.0",
+    "@vercel/kv": "^1.0.1",
+    "ioredis": "^5.3.1",
+    "express-rate-limit": "^6.7.0",
+    "helmet": "^7.0.0",
+    "morgan": "^1.10.0",
+    "compression": "^1.7.4",
+    "vm2": "^3.9.19",
+    "dockerode": "^3.3.5",
+    "bull": "^4.11.5",
+    "axios": "^1.6.2",
+    "openai": "^4.20.1",
+    "@octokit/rest": "^20.0.2",
+    "passport": "^0.7.0",
+    "passport-google-oauth20": "^2.0.0",
+    "passport-github2": "^0.1.12",
+    "express-session": "^1.17.3",
+    "connect-mongo": "^5.1.0",
+    "simple-peer": "^9.11.1",
+    "ws": "^8.16.0",
+    "uuid": "^9.0.1",
+    "joi": "^17.11.0",
+    "multer": "^1.4.5-lts.1",
+    "sharp": "^0.33.1",
+    "y-websocket": "^1.5.0",
+    "yjs": "^13.6.10",
+    "xterm": "^5.3.0"
   },
-  "build": {
-    "appId": "com.notch.overlay",
-    "productName": "Notch Overlay",
-    "win": {
-      "target": [
-        "nsis"
-      ],
-      "icon": "icon.ico"
-    }
+  "devDependencies": {
+    "nodemon": "^3.0.2",
+    "concurrently": "^8.2.2",
+    "eslint": "^8.56.0",
+    "prettier": "^3.1.1"
   }
 }
